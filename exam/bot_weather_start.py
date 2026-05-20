@@ -25,7 +25,7 @@ async def cmd_start_info(message: Message):
                          ' или рублях.', reply_markup=ReplyKeyboardRemove())
 logging.basicConfig(level=logging.INFO, stream=sys.stdout)
 async def main():
-    bot = Bot(token="8180330555:AAEL_Qoke7iprz4YWsg0jiLE4amEW1Y5p4I",default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    bot = Bot(token="",default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_routers(weather.router_pogoda, router_start,kurs.router_kurs)
     await dp.start_polling(bot)

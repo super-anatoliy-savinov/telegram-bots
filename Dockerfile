@@ -1,12 +1,12 @@
+FROM python:3.10
 
-FROM python:3.10-slim
-
-WORKDIR /app
+WORKDIR /code
 
 COPY requirements.txt .
-
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
-CMD ["python", "-m", "exam.zakaz_start"]
+CMD ["python", "zakaz_start.py"]
+
+

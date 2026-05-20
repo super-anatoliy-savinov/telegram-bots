@@ -15,7 +15,7 @@ async def cmd_start_info(message: Message):
                          'Этот бот используется в группах для работы добавьте его в всвою группу и сделайте его админом')
 logging.basicConfig(level=logging.INFO, stream=sys.stdout)
 async def main():
-    bot = Bot(token="8180330555:AAEL_Qoke7iprz4YWsg0jiLE4amEW1Y5p4I",default=DefaultBotProperties(parse_mode=ParseMode.HTML))
+    bot = Bot(token="",default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_routers(group_user_admin_bot_show.router,router_start)
     admins = await bot.get_chat_administrators('-1003262735549')

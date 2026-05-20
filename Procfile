@@ -1,1 +1,0 @@
-worker: python -m exam.zakaz_start

@@ -1,13 +1,14 @@
 import logging
 import asyncio
 import sys
+
+from aiogram.client.session.aiohttp import AiohttpSession
 from aiogram.filters import CommandStart
 from aiogram.types import Message
 from aiogram import Router, Dispatcher, Bot
 from aiogram.fsm.storage.memory import MemoryStorage
 from aiogram.fsm.strategy import FSMStrategy
 from exam import zakazfood
-import os
 router=Router()
 @router.message(CommandStart())
 async def cmd_start(message:Message):
@@ -15,8 +16,9 @@ async def cmd_start(message:Message):
                          '/food-заказать еду или напиток из данного выбора,\n')
 logging.basicConfig(level=logging.INFO,stream=sys.stdout)
 async def main():
+    session = AiohttpSession(proxy='http://proxy.server:3128')
     dp = Dispatcher(storage=MemoryStorage(),fsm_strategy=FSMStrategy.CHAT)
-    bot = Bot(token=os.getenv("BOT_TOKEN"))
+    bot = Bot(token='',session=session)
     dp.include_routers(zakazfood.router,router)
     await dp.start_polling(bot)
     await bot.delete_webhook(drop_pending_updates=True)
